@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020712">
+  <title>Earth at Night | 3D Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Space Grotesk", sans-serif;
+      background: #020712;
+      color: #eef5ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: radial-gradient(ellipse at 50% 52%, #10203a 0, #050b17 43%, #020712 76%); }
+    #earth-scene { position: fixed; inset: 0; }
+    #earth-scene canvas { display: block; width: 100%; height: 100%; }
+    .scene-heading {
+      position: fixed;
+      top: clamp(24px, 5vh, 52px);
+      left: clamp(22px, 5vw, 72px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .scene-heading p {
+      margin: 0 0 7px;
+      color: #83c9ff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .scene-heading h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1;
+    }
+    #scene-status {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      z-index: 1;
+      transform: translateX(-50%);
+      color: #b6c9e4;
+      font-size: 12px;
+      text-align: center;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      .scene-heading { top: 24px; left: 22px; }
+      #scene-status { bottom: 18px; width: calc(100% - 40px); }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="earth-scene" aria-label="Interactive 3D Earth at night"></main>
+  <header class="scene-heading">
+    <p>Solar System / 03</p>
+    <h1>Earth at Night</h1>
+  </header>
+  <p id="scene-status" role="status" aria-live="polite">Loading Earth maps...</p>
+  <script type="module" src="earth.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Dreams | Flying Bird</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #07152e;
+}
+
+.sky {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #10265b 0%,
+    #467fd0 38%,
+    #ffb18c 70%,
+    #ffe5a1 100%
+  );
+}
+
+/* Sun */
+.sun {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  right: 15%;
+  top: 18%;
+  background: #fff4c1;
+  box-shadow: 0 0 45px #ffedb0,
+              0 0 100px #ffbd79,
+              0 0 180px #ff9c75;
+  animation: sunshine 4s ease-in-out infinite alternate;
+}
+
+@keyframes sunshine {
+  to { box-shadow: 0 0 70px #fff4c1,
+                     0 0 140px #ffbd79,
+                     0 0 220px #ff9c75; }
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  font-size: 100px;
+  opacity: .65;
+  filter: drop-shadow(0 5px 15px #fff5);
+  animation: cloudMove linear infinite;
+}
+
+.cloud1 { top: 15%; animation-duration: 35s; }
+.cloud2 { top: 33%; font-size: 75px; animation-duration: 45s; }
+.cloud3 { top: 7%; font-size: 60px; animation-duration: 28s; }
+
+@keyframes cloudMove {
+  from { transform: translateX(-250px); }
+  to { transform: translateX(120vw); }
+}
+
+/* Mountains */
+.mountains {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 38%;
+  background: linear-gradient(150deg, #354c80, #101b3c);
+  clip-path: polygon(
+    0 55%, 12% 25%, 22% 58%, 36% 12%,
+    49% 58%, 63% 20%, 78% 62%, 91% 32%,
+    100% 50%, 100% 100%, 0 100%
+  );
+}
+
+.mountains2 {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(#374c72, #10243b);
+  clip-path: polygon(
+    0 30%, 18% 55%, 32% 20%, 47% 58%,
+    66% 25%, 82% 50%, 100% 15%,
+    100% 100%, 0 100%
+  );
+}
+
+/* Flying bird */
+.bird {
+  position: absolute;
+  top: 28%;
+  left: -200px;
+  width: 180px;
+  height: 130px;
+  z-index: 5;
+  animation: birdFlight 12s linear infinite;
+}
+
+.body {
+  position: absolute;
+  left: 38px;
+  top: 49px;
+  width: 90px;
+  height: 48px;
+  background: linear-gradient(145deg, #b5f8ff, #1783e8 60%, #073b98);
+  border-radius: 55% 45% 50% 50%;
+  box-shadow: 0 0 22px #7deaff66;
+}
+
+.head {
+  position: absolute;
+  left: 108px;
+  top: 35px;
+  width: 43px;
+  height: 43px;
+  background: radial-gradient(circle at 30% 25%, #d8ffff, #19aaff 65%, #0753ae);
+  border-radius: 50%;
+}
+
+.eye {
+  position: absolute;
+  left: 134px;
+  top: 48px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: inset -3px -1px 0 #07152e;
+}
+
+.beak {
+  position: absolute;
+  left: 145px;
+  top: 53px;
+  width: 28px;
+  height: 13px;
+  background: linear-gradient(#fff0a1, #ff9e39);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.wing {
+  position: absolute;
+  z-index: 3;
+  left: 46px;
+  top: 45px;
+  width: 83px;
+  height: 62px;
+  background: linear-gradient(145deg, #efffff, #42c6ff 45%, #0862d0);
+  border-radius: 90% 10% 80% 10%;
+  transform-origin: 85% 85%;
+  animation: flap .3s ease-in-out infinite alternate;
+  box-shadow: inset 0 0 15px #fff8;
+}
+
+.wing::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 35px;
+  top: 12px;
+  left: 15px;
+  border-top: 2px solid #ffffff99;
+  transform: rotate(-25deg);
+}
+
+.tail {
+  position: absolute;
+  left: 10px;
+  top: 60px;
+  width: 43px;
+  height: 40px;
+  background: linear-gradient(135deg, #42caff, #0756b8);
+  clip-path: polygon(100% 0, 0 0, 10% 100%);
+}
+
+@keyframes flap {
+  from { transform: rotate(-42deg) scaleY(.65); }
+  to { transform: rotate(42deg) scaleY(1.15); }
+}
+
+@keyframes birdFlight {
+  0% { left: -200px; top: 30%; transform: scale(.8); }
+  25% { top: 18%; }
+  50% { top: 34%; transform: scale(1.05); }
+  75% { top: 20%; }
+  100% { left: 110%; top: 29%; transform: scale(.9); }
+}
+
+/* Distant birds */
+.distant {
+  position: absolute;
+  color: #263f69;
+  font-size: 28px;
+  animation: distantFly 16s linear infinite;
+}
+
+.d1 { top: 25%; animation-delay: -5s; }
+.d2 { top: 35%; animation-delay: -11s; font-size: 20px; }
+
+@keyframes distantFly {
+  from { left: -50px; }
+  to { left: 110%; }
+}
+
+/* Foreground grass */
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 8%;
+  background: linear-gradient(#162c39, #07151d);
+  clip-path: polygon(0 35%, 15% 15%, 30% 45%, 55% 10%, 75% 40%, 100% 12%, 100% 100%, 0 100%);
+}
+
+.caption {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  color: white;
+  z-index: 10;
+  text-shadow: 0 3px 20px #122b65;
+}
+
+.caption h1 {
+  font-size: clamp(28px, 5vw, 55px);
+  letter-spacing: 5px;
+}
+
+.caption p {
+  margin-top: 12px;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #fff1d9;
+}
+
+@media(max-width:600px) {
+  .bird { transform: scale(.75); }
+  .sun { width: 75px; height: 75px; }
+  .caption h1 { letter-spacing: 2px; }
+}
+</style>
+</head>
+
+<body>
+<div class="sky">
+
+  <div class="sun"></div>
+
+  <div class="cloud cloud1">☁</div>
+  <div class="cloud cloud2">☁</div>
+  <div class="cloud cloud3">☁</div>
+
+  <div class="caption">
+    <h1>SKY DREAMS</h1>
+    <p>SPREAD YOUR WINGS · FEEL THE FREEDOM</p>
+  </div>
+
+  <div class="distant d1">⌁</div>
+  <div class="distant d2">⌁</div>
+
+  <div class="bird">
+    <div class="tail"></div>
+    <div class="body"></div>
+    <div class="wing"></div>
+    <div class="head"></div>
+    <div class="eye"></div>
+    <div class="beak"></div>
+  </div>
+
+  <div class="mountains"></div>
+  <div class="mountains2"></div>
+  <div class="ground"></div>
+
+</div>
+</body>
+</html>
+```

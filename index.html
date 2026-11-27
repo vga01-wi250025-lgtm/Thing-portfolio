@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+
+<title>DIL KUMAR THING | CREATIVE PORTFOLIO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading">
+
+<!-- LOADING -->
+<div id="loader">
+  <div class="loader-logo">DIL<span class="gradient-text">.DEV</span></div>
+  <div class="loader-line"></div>
+  <div class="loader-text">LOADING EXPERIENCE...</div>
+</div>
+
+<canvas id="particles"></canvas>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="logo">DIL<span>.DEV</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#contact" class="nav-cta">CONTACT ↗</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+      <div class="availability">
+        <span class="live-dot"></span>
+        IT STUDENT · PROGRAMMING & WEB DESIGN
+      </div>
+
+      <div class="eyebrow">WELCOME TO MY WORLD</div>
+
+      <h1>
+        DIL KUMAR<br>
+        <span class="outline">THING</span>
+      </h1>
+
+      <div class="typing-line">
+        I'm a <span id="typing" class="gradient-text"></span><span class="cursor">|</span>
+      </div>
+
+      <p class="hero-description">
+        はじめまして。プログラミングとWebデザインを学び、アイデアを使いやすいWebサイトにしています。
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn primary" href="#projects">VIEW MY PROJECTS ↗</a>
+        <a class="btn secondary" href="#about">ABOUT ME ↓</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong class="count" data-target="8">0</strong>
+          <small>PORTFOLIO ITEMS</small>
+        </div>
+        <div class="stat">
+          <strong class="count" data-target="7">0</strong>
+          <small>SKILL AREAS</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-glow"></div>
+      <div class="orbit"><span class="orbit-dot"></span></div>
+
+      <div class="floating-badge badge-one">
+        <b>✦ CREATIVE</b><br>
+        <span>Ideas into reality</span>
+      </div>
+
+      <div class="code-window" id="codeWindow">
+        <div class="window-top">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span class="window-label">DIL / CODE EDITOR</span>
+        </div>
+
+        <div class="code-art">
+          <div class="code-symbol">&lt;/&gt;</div>
+          <div class="art-caption">
+            <small>BUILD SOMETHING USEFUL</small>
+            <h3>&lt;/&gt; CODE</h3>
+          </div>
+        </div>
+
+        <div class="window-bottom">
+          <span>HTML · CSS · JS</span>
+          <strong>● BUILDING</strong>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-two">
+        <b>⚡ LEARNING MODE</b><br>
+        <span>Always improving...</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-number">01 / ABOUT ME</div>
+      <h2>THE DEVELOPER <span>BEHIND THE SCREEN</span></h2>
+      <p>IT学生 · プログラミングとWeb制作</p>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="profile-frame reveal-left">
+        <div class="profile-card">
+          <div class="profile-icon">👨🏻‍💻</div>
+          <h3>DIL KUMAR THING</h3>
+          <p>IT STUDENT / ASPIRING PROGRAMMER</p>
+        </div>
+      </div>
+
+      <div class="about-text reveal-right">
+        <div class="eyebrow">HELLO, WORLD!</div>
+        <h3>好奇心を、作品に。</h3>
+        <p>システムとITの基礎、デジタルマーケティングと戦略、Webデザインとフロントエンドを学んでいます。学んだことを活かし、使う人に役立つWeb体験を作ることが目標です。</p>
+
+        <div class="profile-list">
+          <div class="profile-item">
+            <small>NAME</small>
+            <strong>DIL KUMAR THING</strong>
+          </div>
+          <div class="profile-item">
+            <small>OCCUPATION</small>
+            <strong>IT STUDENT</strong>
+          </div>
+          <div class="profile-item">
+            <small>INTEREST</small>
+            <strong>IT FUNDAMENTALS / DIGITAL MARKETING / WEB DESIGN</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-number">02 / MY SKILLS</div>
+      <h2>SKILLS <span>&amp; TOOLS</span></h2>
+      <p>学んでいる分野と技術</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <article class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>Web Design &amp; Frontend</h3>
+        <p>Webサイトの見た目や構造、ユーザーが操作する画面づくり。</p>
+        <div class="skill-tools"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </article>
+
+      <article class="skill-card reveal delay-1">
+        <div class="skill-icon">🖥️</div>
+        <h3>System &amp; IT Fundamentals</h3>
+        <p>システムとITの基礎知識を学習中。</p>
+        <div class="skill-tools"><span>SYSTEMS</span><span>IT FUNDAMENTALS</span></div>
+      </article>
+
+      <article class="skill-card reveal delay-2">
+        <div class="skill-icon">📈</div>
+        <h3>Digital Marketing &amp; Strategy</h3>
+        <p>デジタルマーケティングと戦略の基礎を学習中。</p>
+        <div class="skill-tools"><span>DIGITAL MARKETING</span><span>STRATEGY</span></div>
+      </article>
+
+      <article class="skill-card reveal delay-1">
+        <div class="skill-icon">🐍</div>
+        <h3>Programming &amp; 3D</h3>
+        <p>Pythonの基礎と、Three.jsでの3D表現。</p>
+        <div class="skill-tools"><span>Python</span><span>Three.js</span><span>GitHub</span></div>
+      </article>
+
+      <article class="skill-card reveal delay-2">
+        <div class="skill-icon">✏️</div>
+        <h3>Graphic Design</h3>
+        <p>画像編集やイラスト制作に使うデザインソフト。</p>
+        <div class="skill-tools"><span>Figma</span><span>Adobe Photoshop</span><span>Adobe Illustrator</span></div>
+      </article>
+
+      <article class="skill-card reveal delay-3">
+        <div class="skill-icon">🎬</div>
+        <h3>Video Editing &amp; Motion Design</h3>
+        <p>動画編集とモーショングラフィックスの制作。</p>
+        <div class="skill-tools"><span>Adobe Premiere Pro</span><span>Adobe After Effects</span></div>
+      </article>
+
+      <article class="skill-card reveal">
+        <div class="skill-icon">📊</div>
+        <h3>Office Tools</h3>
+        <p>文書作成や表計算に使うMicrosoft Officeアプリ。</p>
+        <div class="skill-tools"><span>Microsoft Word</span><span>Microsoft Excel</span><span>Microsoft PowerPoint</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-number">03 / MY WORKS</div>
+      <h2>SELECTED <span>PROJECTS</span></h2>
+      <p>プログラミング、Webデザイン、Officeツールの制作・練習プロジェクト。</p>
+    </div>
+
+    <div class="project-toolbar reveal">
+      <button class="filter-btn active" data-filter="all">ALL WORKS</button>
+      <button class="filter-btn" data-filter="programming">PROGRAMMING</button>
+      <button class="filter-btn" data-filter="web">WEB DESIGN</button>
+      <button class="filter-btn" data-filter="office">OFFICE</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid" tabindex="0" aria-label="Vertically scrollable projects list">
+
+      <article class="project-card reveal" data-category="programming"
+        data-title="JAVASCRIPT UTILITIES"
+        data-emoji="⚡"
+        data-description="年齢計算、パスワード生成、BMI計算、デジタル時計をまとめたJavaScriptユーティリティです。"
+        data-tech="JavaScript, DOM, Events">
+        <div class="project-image code-one">
+          <span class="project-type">PROGRAMMING</span>
+          <span class="emoji">&lt;/&gt;</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 01</span><span>CODE</span></div>
+          <h3>JAVASCRIPT UTILITIES</h3>
+          <p>年齢・BMI計算、パスワード生成、デジタル時計をまとめたツール。</p>
+          <div class="project-tags"><span>JAVASCRIPT</span><span>DOM</span></div>
+          <a href="JAVASCRIPT.html" class="project-link" target="_blank" rel="noopener noreferrer"><span>OPEN PROJECT</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1" data-category="programming"
+        data-title="SNAKE GAME"
+        data-emoji="🐍"
+        data-description="Python Tkinterで作ったSnake Gameを、ポートフォリオ内で遊べるブラウザー版として制作しました。"
+        data-tech="Python, Tkinter, JavaScript, Canvas"
+        data-game="snake">
+        <div class="project-image code-two">
+          <span class="project-type">PROGRAMMING</span>
+          <span class="emoji">🐍</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 02</span><span>CODE</span></div>
+          <h3>SNAKE GAME</h3>
+          <p>Pythonで作ったゲームを、ブラウザーでも遊べるようにしました。</p>
+          <div class="project-tags"><span>PYTHON</span><span>JAVASCRIPT</span></div>
+          <a href="#projects" class="project-link open-project"><span>PLAY GAME</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-2" data-category="web"
+        data-title="RESPONSIVE PORTFOLIO"
+        data-emoji="💻"
+        data-description="プロフィールや制作物を見やすく紹介するポートフォリオサイトです。スマートフォンにも対応したレイアウトを学びながら制作しています。"
+        data-tech="HTML, CSS, JavaScript, Responsive Design">
+        <div class="project-image code-three">
+          <span class="project-type">WEB DESIGN</span>
+          <span class="emoji">💻</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 03</span><span>WEB</span></div>
+          <h3>RESPONSIVE PORTFOLIO</h3>
+          <p>プロフィールや作品を、スマートフォンでも見やすく伝えるサイト。</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>RESPONSIVE</span></div>
+          <a href="#projects" class="project-link open-project"><span>VIEW PROJECT</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-3" data-category="web"
+        data-title="LANDING PAGE"
+        data-emoji="🌐"
+        data-description="NeoTechのサービス、特徴、お問い合わせ先を紹介するレスポンシブなランディングページです。"
+        data-tech="HTML, CSS, Responsive Design">
+        <div class="project-image code-four">
+          <span class="project-type">WEB DESIGN</span>
+          <span class="emoji">🌐</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 04</span><span>WEB</span></div>
+          <h3>LANDING PAGE</h3>
+          <p>NeoTechのサービスや特徴を紹介する、レスポンシブなWebページ。</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>RESPONSIVE</span></div>
+          <a href="landing%20page.html" class="project-link" target="_blank" rel="noopener noreferrer"><span>OPEN PROJECT</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-category="web">
+        <div class="project-image code-four">
+          <span class="project-type">3D / INTERACTIVE</span>
+          <span class="emoji">🌍</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 05</span><span>THREE.JS</span></div>
+          <h3>EARTH AT NIGHT</h3>
+          <p>Three.jsで作った、city lightsが見えるインタラクティブな3D Earth。</p>
+          <div class="project-tags"><span>THREE.JS</span><span>WEBGL</span><span>3D</span></div>
+          <a href="python/earth.html" class="project-link" target="_blank" rel="noopener noreferrer"><span>OPEN 3D VIEW</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-1" data-category="office"
+        data-title="MICROSOFT OFFICE PRACTICE"
+        data-emoji="📊"
+        data-description="Microsoft Word、Excel、PowerPointを使った文書・表計算・プレゼンテーション制作の練習プロジェクトです。"
+        data-tech="Microsoft Word, Microsoft Excel, Microsoft PowerPoint">
+        <div class="project-image code-three">
+          <span class="project-type">OFFICE TOOLS</span>
+          <span class="emoji">📊</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 06</span><span>OFFICE</span></div>
+          <h3>MICROSOFT OFFICE PRACTICE</h3>
+          <p>Word、Excel、PowerPointを使った文書・表計算・発表資料づくり。</p>
+          <div class="project-tags"><span>WORD</span><span>EXCEL</span><span>POWERPOINT</span></div>
+          <a href="#projects" class="project-link open-project"><span>VIEW PROJECT</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-2" data-category="web">
+        <div class="project-image code-four">
+          <span class="project-type">WEB DESIGN</span>
+          <span class="emoji">🍨</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 07</span><span>WEB</span></div>
+          <h3>NIGHT PARFAIT SHOP</h3>
+          <p>移動式夜パフェ専門店「24:15」を紹介するモバイル向けWebサイト。</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div>
+          <a href="thing%20phape/phape.html" class="project-link" target="_blank" rel="noopener noreferrer"><span>OPEN PROJECT</span><span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card reveal delay-3" data-category="web">
+        <div class="project-image code-three">
+          <span class="project-type">WEB DESIGN</span>
+          <span class="emoji">☕</span>
+        </div>
+        <div class="project-content">
+          <div class="project-meta"><span>PROJECT 08</span><span>WEB</span></div>
+          <h3>COFFEE SHOP WEBSITE</h3>
+          <p>商品メニュー、注文機能、店舗情報をまとめたコーヒーショップのWebサイト。</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div>
+          <a href="coffie%20web/index.html" class="project-link" target="_blank" rel="noopener noreferrer"><span>OPEN PROJECT</span><span>↗</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+
+      <div class="eyebrow">LET'S CONNECT</div>
+
+      <h2>LET'S CREATE<br><span class="gradient-text">SOMETHING COOL.</span></h2>
+
+      <p>
+        ご覧いただきありがとうございます。お問い合わせはフォームからどうぞ。
+      </p>
+
+      <form class="contact-form" id="contactForm" action="mail.php" method="post">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">NAME / お名前</label>
+            <input id="name" name="name" type="text"
+              placeholder="Your name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">EMAIL / メール</label>
+            <input id="email" name="email" type="email"
+              placeholder="your@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="message">MESSAGE / メッセージ</label>
+          <textarea id="message" name="message"
+            placeholder="Write your message..." required></textarea>
+        </div>
+
+        <button class="btn primary" type="submit">
+          SEND MESSAGE ↗
+        </button>
+
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+        <p class="form-note">
+          ※このフォームはサーバー経由で直接メールを送信します。
+        </p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <a href="#home" class="logo">DIL<span>.DEV</span></a>
+    <p class="footer-copy">
+      © <span id="year"></span> DIL KUMAR THING · STUDENT PORTFOLIO
+    </p>
+
+    <div class="footer-links">
+      <a href="#home">HOME ↑</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="Back to top">↑</button>
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="modal" id="projectModal" role="dialog"
+  aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose"
+      aria-label="Close project details">×</button>
+
+    <div class="modal-emoji" id="modalEmoji">🎮</div>
+    <div class="eyebrow">PROJECT DETAILS</div>
+    <h3 id="modalTitle">PROJECT NAME</h3>
+    <p id="modalDescription"></p>
+    <p><strong style="color:var(--cyan)">TECHNOLOGY / TOOLS</strong></p>
+    <p id="modalTech"></p>
+    <div class="snake-game" id="snakeGame" hidden>
+      <div class="snake-game-bar">
+        <div class="snake-score">SCORE <strong id="snakeScore">0</strong></div>
+        <div class="snake-status" id="snakeStatus" aria-live="polite">READY</div>
+      </div>
+      <canvas id="snakeCanvas" width="480" height="480"
+        aria-label="Snake game board" role="img"></canvas>
+      <div class="snake-actions">
+        <button class="snake-action primary" id="snakeStart" type="button">START</button>
+        <button class="snake-action" id="snakePause" type="button" disabled>PAUSE</button>
+        <button class="snake-action" id="snakeRestart" type="button">RESTART</button>
+      </div>
+      <div class="snake-pad" aria-label="Game movement controls">
+        <button type="button" data-snake-direction="up" aria-label="Move up">↑</button>
+        <button type="button" data-snake-direction="left" aria-label="Move left">←</button>
+        <button type="button" data-snake-direction="down" aria-label="Move down">↓</button>
+        <button type="button" data-snake-direction="right" aria-label="Move right">→</button>
+      </div>
+      <a class="snake-source" href="python/sanake.py" target="_blank" rel="noreferrer">VIEW PYTHON SOURCE ↗</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

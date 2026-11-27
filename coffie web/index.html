@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Coffee Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header id="home">
+        <div class="logo-area">
+            <svg class="coffee-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30,40 Q30,70 50,70 Q70,70 70,40 Z" fill="none" stroke="#4a3424" stroke-width="5"/>
+                <path d="M70,45 Q80,45 80,52 Q80,60 70,60" fill="none" stroke="#4a3424" stroke-width="5"/>
+                <path d="M25,75 L75,75" stroke="#4a3424" stroke-width="5" stroke-linecap="round"/>
+                <path d="M40,30 Q43,20 40,15" fill="none" stroke="#6a4b35" stroke-width="3"/>
+                <path d="M50,32 Q53,22 50,17" fill="none" stroke="#6a4b35" stroke-width="3"/>
+                <path d="M60,30 Q63,20 60,15" fill="none" stroke="#6a4b35" stroke-width="3"/>
+            </svg>
+            <div class="logo-text">Coffee Shop</div>
+        </div>
+        <div class="avatar">
+            <img src="/img/logo.png" alt="User Profile">
+        </div>
+    </header>
+
+    <div class="hero-banner">
+        <div class="hero-overlay-text">Est. 2026</div>
+    </div>
+
+    <section class="description-section">
+        <h3>説明 (Description)</h3>
+        <p>
+            Welcome to Premium Coffee Shop. <br>
+            Where every bean tells a story and every cup brings comfort. Freshly brewed coffee everyday.
+        </p>
+    </section>
+
+    <section class="secrets-section">
+        <h2 class="section-title-green">徹底された管理 (Strict Management)</h2>
+        
+        <div class="secret-card">
+            <div class="secret-img">
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300" alt="Coffee Beans Weight">
+            </div>
+            <div class="secret-text">
+                <p>至福の1杯の為に、1杯分のお湯の量に対してコーヒー豆の種類ごとに計算されつくした豆の量を誤差なく使います。</p>
+            </div>
+            <div class="secret-badge">豆の量</div>
+        </div>
+
+        <div class="secret-card">
+            <div class="secret-img">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300" alt="Water Temperature">
+            </div>
+            <div class="secret-text">
+                <p>コーヒー豆毎に最適な温度に沸かしたお湯を使います。また、カップの温度も最適な温度に温めています。</p>
+            </div>
+            <div class="secret-badge">温度管理</div>
+        </div>
+
+        <div class="secret-card">
+            <div class="secret-img">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300" alt="Brewing Time">
+            </div>
+            <div class="secret-text">
+                <p>コーヒー豆毎に最適な抽出時間を独自に研究しています。また、環境で変化しないように保存環境も徹底しています。</p>
+            </div>
+            <div class="secret-badge">抽出時間</div>
+        </div>
+
+        <h2 class="section-title-green" style="margin-top: 25px;">水へのこだわり (Water Quality)</h2>
+        <div class="water-box">
+            <div class="water-text">
+                <p>コーヒー豆ごとにTDSの低いミネラルウォーター、TDSの高いミネラルウォーターを使い分けています。水で濃さと渋みを調整する、当店独自の技術の詰まった至高の一杯が完成します。</p>
+            </div>
+            <div class="water-img">
+                <img src="https://images.unsplash.com/photo-1608889174633-56823684db4e?w=300" alt="Mineral Water">
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2>Menu</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-item">
+                <h4>Espresso</h4>
+                <img src="/img/2.jpg" alt="Espresso">
+                <div class="price">¥960</div>
+                <button class="buy-btn" onclick="openOrder('Espresso', 960)">BUY</button>
+            </div>
+
+            <div class="menu-item">
+                <h4>Americano</h4>
+                <img src="/img/3.webp" alt="Americano">
+                <div class="price">¥1100</div>
+                <button class="buy-btn" onclick="openOrder('Americano', 1100)">BUY</button>
+            </div>
+
+            <div class="menu-item">
+                <h4>Cafe Latte</h4>
+                <img src="/img/4.jpg" alt="Cafe Latte">
+                <div class="price">¥630</div>
+                <button class="buy-btn" onclick="openOrder('Cafe Latte', 630)">BUY</button>
+            </div>
+
+            <div class="menu-item">
+                <h4>Cappuccino</h4>
+                <img src="/img/5.png" alt="Cappuccino">
+                <div class="price">¥1200</div>
+                <button class="buy-btn" onclick="openOrder('Cappuccino', 1200)">BUY</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="info-section" id="mypage">
+        <div class="user-profile">
+            <div class="avatar">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Profile">
+            </div>
+            <div>
+                <h3>My Page</h3>
+                <p class="username">Guest User #2046</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-num" id="orderCount">0</span>
+                <span class="stat-label">Orders</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="totalPayment">¥0</span>
+                <span class="stat-label">Payment</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num">1250</span>
+                <span class="stat-label">Points</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h3>Location Maps</h3>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.8280303808788!2d139.76493611525513!3d35.68123648019432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bfbd89f700b%3A0x277c49ba34ed3c3e!2sTokyo%20Station!5e0!3m2!1sen!2sjp!4v1647936720124!5m2!1sen!2sjp" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+    <P>著作権表記</P>
+
+    <nav class="bottom-nav">
+        <a href="#home" class="nav-item active" onclick="changeActive(this)">HOME</a>
+        <a href="#menu" class="nav-item" onclick="changeActive(this)">MENU</a>
+        <a href="#mypage" class="nav-item" onclick="changeActive(this)">MY PAGE</a>
+    </nav>
+
+</div>
+
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<div class="order-popup" id="orderPopup">
+    <h2 id="coffeeName">Coffee</h2>
+    <p style="margin-bottom: 5px;">Select Quantity</p>
+    <div id="popupPrice" style="font-weight: bold; color: #4a3424; margin-bottom: 15px;">¥0</div>
+
+    <div class="qty-box">
+        <button class="qty-btn" onclick="minusQty()">-</button>
+        <span id="qty">1</span>
+        <button class="qty-btn" onclick="plusQty()">+</button>
+    </div>
+
+    <button class="confirm-btn" onclick="confirmOrder()">ORDER</button>
+    <button class="confirm-btn close-btn" onclick="closePopup()">CLOSE</button>
+</div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
