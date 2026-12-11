@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <title>Snake | Game Zone</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f4f7ff;
+      background: #080b16;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 22px 14px 35px;
+      background: radial-gradient(ellipse at 50% 0, #172746, #080b16 72%);
+    }
+    button { font: inherit; cursor: pointer; }
+    .page { width: min(100%, 620px); margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
+    a { color: #a9bad5; font-size: 13px; text-decoration: none; }
+    a:hover { color: #42f5ff; }
+    h1 { margin: 0; color: #42f5ff; font-size: clamp(30px, 7vw, 44px); letter-spacing: 3px; text-align: center; }
+    .subtitle { margin: 6px 0 20px; color: #a9bad5; font-size: 13px; text-align: center; }
+    .panel { padding: clamp(14px, 4vw, 24px); border: 1px solid #7e9fd538; border-radius: 16px; background: #10172a; }
+    .game-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 12px; }
+    .score strong { margin-left: 6px; color: #42f5ff; font-size: 20px; }
+    .status { color: #f4d36a; }
+    canvas { display: block; width: min(100%, 480px); height: auto; aspect-ratio: 1; margin: auto; border: 1px solid #42f5ff55; background: #071018; touch-action: none; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .action { min-width: 100px; padding: 10px 14px; border: 1px solid #7e9fd538; border-radius: 7px; background: transparent; color: #f4f7ff; font-size: 11px; font-weight: 700; }
+    .action.primary { border-color: #42f5ff; background: #42f5ff; color: #080b16; }
+    .action:disabled { cursor: default; opacity: .45; }
+    .pad { display: grid; grid-template: repeat(2, 42px) / repeat(3, 42px); gap: 5px; justify-content: center; margin: 15px auto 0; }
+    .pad button { border: 1px solid #7e9fd538; border-radius: 6px; background: #141e35; color: #42f5ff; font-size: 19px; touch-action: manipulation; }
+    .pad button:nth-child(1) { grid-area: 1 / 2; }
+    .pad button:nth-child(2) { grid-area: 2 / 1; }
+    .pad button:nth-child(3) { grid-area: 2 / 2; }
+    .pad button:nth-child(4) { grid-area: 2 / 3; }
+    .help { margin: 16px 0 0; color: #a9bad5; font-size: 12px; line-height: 1.7; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="Game navigation">
+      <a href="games.html">← Game Zone</a>
+      <a href="../index.html#projects">Portfolio</a>
+    </nav>
+    <h1>SNAKE</h1>
+    <p class="subtitle">Eat the food. Don't hit the wall or yourself.</p>
+    <section class="panel" aria-label="Snake game">
+      <div class="game-bar">
+        <div class="score">SCORE<strong id="score">0</strong></div>
+        <div class="status" id="status" role="status" aria-live="polite">READY</div>
+      </div>
+      <canvas id="board" width="480" height="480" aria-label="Snake game board" role="img"></canvas>
+      <div class="actions">
+        <button class="action primary" id="start" type="button">START</button>
+        <button class="action" id="pause" type="button" disabled>PAUSE</button>
+        <button class="action" id="restart" type="button">RESTART</button>
+      </div>
+      <div class="pad" aria-label="Touch controls">
+        <button type="button" data-direction="up" aria-label="Move up">↑</button>
+        <button type="button" data-direction="left" aria-label="Move left">←</button>
+        <button type="button" data-direction="down" aria-label="Move down">↓</button>
+        <button type="button" data-direction="right" aria-label="Move right">→</button>
+      </div>
+      <p class="help">Use arrow keys or WASD, or tap the direction buttons. Press Space to pause.</p>
+    </section>
+  </main>
+  <script src="snake.js" defer></script>
+</body>
+</html>
