@@ -1,0 +1,274 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Cube</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(40, 97, 255, 0.14), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(255, 0, 76, 0.08), transparent 38%),
+        #080a12;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, black 15%, transparent 72%);
+}
+
+canvas {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let width = 0;
+let height = 0;
+let dpr = 1;
+let time = 0;
+let mouseX = 0;
+let mouseY = 0;
+let targetMouseX = 0;
+let targetMouseY = 0;
+
+const vertices = [
+    [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+    [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+];
+
+const faces = [
+    { points: [0,1,2,3], color: "#486cff" },
+    { points: [4,5,6,7], color: "#ff2c67" },
+    { points: [0,1,5,4], color: "#7b42ff" },
+    { points: [2,3,7,6], color: "#ff4d76" },
+    { points: [0,3,7,4], color: "#2d9cff" },
+    { points: [1,2,6,5], color: "#cc42ff" }
+];
+
+const edges = [
+    [0,1],[1,2],[2,3],[3,0],
+    [4,5],[5,6],[6,7],[7,4],
+    [0,4],[1,5],[2,6],[3,7]
+];
+
+const stars = Array.from({ length: 110 }, (_, i) => ({
+    x: ((i * 67) % 997) / 997,
+    y: ((i * 193) % 991) / 991,
+    size: 0.35 + (i % 5) * 0.22,
+    phase: i * 0.73
+}));
+
+function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resize);
+window.addEventListener("pointermove", (event) => {
+    targetMouseX = (event.clientX / width - 0.5) * 2;
+    targetMouseY = (event.clientY / height - 0.5) * 2;
+});
+window.addEventListener("pointerleave", () => {
+    targetMouseX = 0;
+    targetMouseY = 0;
+});
+
+function rotatePoint(point, ax, ay, az) {
+    let [x, y, z] = point;
+    let cos = Math.cos(ax), sin = Math.sin(ax);
+    [y, z] = [y * cos - z * sin, y * sin + z * cos];
+    cos = Math.cos(ay); sin = Math.sin(ay);
+    [x, z] = [x * cos + z * sin, -x * sin + z * cos];
+    cos = Math.cos(az); sin = Math.sin(az);
+    [x, y] = [x * cos - y * sin, x * sin + y * cos];
+    return [x, y, z];
+}
+
+function projectPoint(point, size) {
+    const perspective = 5.5;
+    const scale = perspective / (perspective + point[2]);
+    return {
+        x: width * 0.5 + point[0] * size * scale,
+        y: height * 0.5 + point[1] * size * scale,
+        z: point[2]
+    };
+}
+
+function drawStars() {
+    ctx.save();
+    for (const star of stars) {
+        const flicker = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 1.5 + star.phase));
+        ctx.fillStyle = `rgba(170, 205, 255, ${flicker * 0.45})`;
+        ctx.beginPath();
+        ctx.arc(star.x * width, star.y * height, star.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    ctx.restore();
+}
+
+function drawOrb(size) {
+    const centerY = height * 0.5 + size * 2.05;
+    const gradient = ctx.createRadialGradient(width * 0.5, centerY, 0, width * 0.5, centerY, size * 1.1);
+    gradient.addColorStop(0, "rgba(93, 126, 255, 0.24)");
+    gradient.addColorStop(0.45, "rgba(76, 78, 190, 0.09)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.save();
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.ellipse(width * 0.5, centerY, size * 1.55, size * 0.25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+}
+
+function drawCube(size, outer = false) {
+    const ax = time * 0.38 + mouseY * 0.16;
+    const ay = time * 0.58 + mouseX * 0.22;
+    const az = Math.sin(time * 0.24) * 0.12;
+    const cubeVertices = vertices.map(point => rotatePoint(point, ax, ay, az));
+    const projected = cubeVertices.map(point => projectPoint(point, size));
+
+    ctx.save();
+    ctx.lineJoin = "round";
+
+    if (outer) {
+        edges.forEach((edge, i) => {
+            const a = projected[edge[0]];
+            const b = projected[edge[1]];
+            const pulse = 0.55 + 0.45 * Math.sin(time * 2.2 + i * 0.6);
+            ctx.strokeStyle = `rgba(170, 195, 255, ${0.32 + pulse * 0.38})`;
+            ctx.lineWidth = 1.1;
+            ctx.shadowColor = "#708fff";
+            ctx.shadowBlur = 8 + pulse * 7;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+        });
+    } else {
+        const visibleFaces = faces.map((face, index) => {
+            const a = cubeVertices[face.points[0]];
+            const b = cubeVertices[face.points[1]];
+            const c = cubeVertices[face.points[2]];
+            const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+            const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+            const normalZ = ux * vy - uy * vx;
+            return { ...face, index, depth: face.points.reduce((sum, p) => sum + cubeVertices[p][2], 0), visible: normalZ > 0 };
+        }).sort((a, b) => a.depth - b.depth);
+
+        visibleFaces.forEach(face => {
+            ctx.beginPath();
+            face.points.forEach((pointIndex, i) => {
+                const point = projected[pointIndex];
+                if (i === 0) ctx.moveTo(point.x, point.y);
+                else ctx.lineTo(point.x, point.y);
+            });
+            ctx.closePath();
+
+            const center = projected[face.points[0]];
+            const gradient = ctx.createLinearGradient(center.x - size * 0.45, center.y - size * 0.45, center.x + size * 0.45, center.y + size * 0.45);
+            gradient.addColorStop(0, face.color);
+            gradient.addColorStop(0.55, face.index % 2 ? "#ff124f" : "#6a58ff");
+            gradient.addColorStop(1, "#150e25");
+            ctx.fillStyle = gradient;
+            ctx.globalAlpha = 0.88;
+            ctx.shadowColor = face.color;
+            ctx.shadowBlur = 18;
+            ctx.fill();
+
+            ctx.globalAlpha = 0.65;
+            ctx.strokeStyle = "rgba(255,255,255,0.38)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+        });
+
+        ctx.shadowColor = "#ff2b72";
+        ctx.shadowBlur = 24;
+        ctx.strokeStyle = "rgba(255, 105, 142, 0.75)";
+        ctx.lineWidth = 1.2;
+        edges.forEach(edge => {
+            const a = projected[edge[0]];
+            const b = projected[edge[1]];
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+        });
+    }
+
+    ctx.restore();
+}
+
+function animate() {
+    mouseX += (targetMouseX - mouseX) * 0.035;
+    mouseY += (targetMouseY - mouseY) * 0.035;
+    time += reducedMotion ? 0.002 : 0.016;
+
+    ctx.clearRect(0, 0, width, height);
+    drawStars();
+
+    const size = Math.min(width, height) * 0.29;
+    drawOrb(size);
+    drawCube(size, true);
+    drawCube(size * 0.34, false);
+
+    requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+
+</script>
+
+</body>
+</html>
+```
