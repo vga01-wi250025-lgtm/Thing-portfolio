@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <title>Animation Collection | Dil Kumar Thing</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f4f7ff;
+      background: #080b16;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px 40px;
+      background:
+        radial-gradient(circle at 20% 20%, #1e4a7940, transparent 24rem),
+        radial-gradient(circle at 80% 30%, #725f8f30, transparent 22rem),
+        radial-gradient(ellipse at 50% 0, #172746, #080b16 68%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(100%, 1000px); margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .back-link, .portfolio-link { color: #a9bad5; font-size: 13px; }
+    .back-link:hover, .portfolio-link:hover { color: #42f5ff; }
+    .intro { padding: clamp(48px, 10vw, 100px) 0 42px; text-align: center; }
+    .eyebrow { color: #42f5ff; font-size: 11px; font-weight: 700; letter-spacing: 4px; }
+    h1 { margin: 12px 0; font-size: clamp(36px, 8vw, 64px); letter-spacing: 2px; }
+    .intro p {
+      max-width: 560px;
+      margin: auto;
+      color: #a9bad5;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .animations {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .animation-card {
+      display: flex;
+      min-height: 340px;
+      flex-direction: column;
+      padding: clamp(22px, 5vw, 36px);
+      border: 1px solid #7e9fd52e;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #141e35, #0d1323);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .animation-card:hover, .animation-card:focus-within {
+      transform: translateY(-5px);
+      border-color: #42f5ff8a;
+      box-shadow: 0 20px 50px #0005;
+    }
+    .animation-icon { margin-bottom: 20px; font-size: 58px; }
+    .tag { color: #42f5ff; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+    h2 { margin: 8px 0; font-size: 25px; }
+    .animation-card p {
+      margin: 0 0 26px;
+      color: #a9bad5;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .open-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: auto;
+      padding: 13px 15px;
+      border: 1px solid #42f5ff80;
+      border-radius: 9px;
+      color: #42f5ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .open-link:hover { background: #42f5ff16; }
+    .note { margin: 28px 0 0; color: #8492aa; font-size: 12px; text-align: center; }
+    @media (max-width: 650px) {
+      body { padding: 20px 14px 30px; }
+      .animations { grid-template-columns: 1fr; }
+      .animation-card { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="back-link" href="../index.html#projects">← ポートフォリオ</a>
+      <a class="portfolio-link" href="../index.html">DIL.DEV</a>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">3 RD ANIMATION · 3D / INTERACTIVE</div>
+      <h1>ANIMATION COLLECTION</h1>
+      <p>下の2つのアニメーション作品から、開きたい作品を選んでください。</p>
+    </section>
+
+    <section class="animations" aria-label="Available animations">
+      <article class="animation-card">
+        <div class="animation-icon" aria-hidden="true">🐦</div>
+        <div class="tag">CSS ANIMATION · SKY</div>
+        <h2>3 RD ANIMATION</h2>
+        <p>飛ぶ鳥、動く雲、山並み、太陽がある夢のような空のアニメーションです。</p>
+        <a class="open-link" href="../3%20RD%20Animation.html" target="_blank" rel="noopener noreferrer">
+          <span>3 RD ANIMATIONを開く</span><span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <article class="animation-card">
+        <div class="animation-icon" aria-hidden="true">🌍</div>
+        <div class="tag">THREE.JS · 3D INTERACTIVE</div>
+        <h2>EARTH AT NIGHT</h2>
+        <p>都市の光、大気、星、回転操作があるインタラクティブな3D地球です。</p>
+        <a class="open-link" href="../python/earth.html" target="_blank" rel="noopener noreferrer">
+          <span>EARTH AT NIGHTを開く</span><span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
