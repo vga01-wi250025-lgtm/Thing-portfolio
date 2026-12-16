@@ -49,9 +49,6 @@ if (bookingForm) bookingForm.addEventListener("submit", function(event) {
     const messages = {
 
         en: "Thank you! Your demo booking enquiry has been received. No real reservation was made.",
-
-        ne: "धन्यवाद! तपाईंको डेमो बुकिङ अनुरोध प्राप्त भयो। वास्तविक बुकिङ गरिएको छैन।",
-
         ja: "ありがとうございます。デモ予約のお問い合わせを受け付けました。実際の予約は行われていません。"
 
     };
