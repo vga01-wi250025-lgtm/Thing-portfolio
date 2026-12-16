@@ -41,7 +41,7 @@
     }
     .animations {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
     .animation-card {
@@ -84,6 +84,9 @@
     }
     .open-link:hover { background: #42f5ff16; }
     .note { margin: 28px 0 0; color: #8492aa; font-size: 12px; text-align: center; }
+    @media (max-width: 900px) {
+      .animations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 650px) {
       body { padding: 20px 14px 30px; }
       .animations { grid-template-columns: 1fr; }
@@ -101,7 +104,7 @@
     <section class="intro">
       <div class="eyebrow">3 RD ANIMATION · 3D / INTERACTIVE</div>
       <h1>ANIMATION COLLECTION</h1>
-      <p>下の2つのアニメーション作品から、開きたい作品を選んでください。</p>
+      <p>下の3つのアニメーション作品から、開きたい作品を選んでください。</p>
     </section>
 
     <section class="animations" aria-label="Available animations">
@@ -110,7 +113,7 @@
         <div class="tag">CSS ANIMATION · SKY</div>
         <h2>3 RD ANIMATION</h2>
         <p>飛ぶ鳥、動く雲、山並み、太陽がある夢のような空のアニメーションです。</p>
-        <a class="open-link" href="../3%20RD%20Animation.html" target="_blank" rel="noopener noreferrer">
+        <a class="open-link" href="bird.html" target="_blank" rel="noopener noreferrer">
           <span>3 RD ANIMATIONを開く</span><span aria-hidden="true">↗</span>
         </a>
       </article>
@@ -120,8 +123,18 @@
         <div class="tag">THREE.JS · 3D INTERACTIVE</div>
         <h2>EARTH AT NIGHT</h2>
         <p>都市の光、大気、星、回転操作があるインタラクティブな3D地球です。</p>
-        <a class="open-link" href="../python/earth.html" target="_blank" rel="noopener noreferrer">
+        <a class="open-link" href="earth.html" target="_blank" rel="noopener noreferrer">
           <span>EARTH AT NIGHTを開く</span><span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <article class="animation-card">
+        <div class="animation-icon" aria-hidden="true">💠</div>
+        <div class="tag">CANVAS · 3D INTERACTIVE</div>
+        <h2>QUANTUM CUBE</h2>
+        <p>ネオンに輝く立方体が回転し、マウスの動きにも反応する3Dアニメーションです。</p>
+        <a class="open-link" href="3rd.html" target="_blank" rel="noopener noreferrer">
+          <span>QUANTUM CUBEを開く</span><span aria-hidden="true">↗</span>
         </a>
       </article>
     </section>
